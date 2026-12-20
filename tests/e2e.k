@@ -26,5 +26,6 @@ fn main() {
     // 03. Invalid parameter set rejected
     let bad = pqc_mceliece::decode_syndrome(9, e1, false);
     assert(!bad.ok && bad.rc == 1);
+    assert(pqc_mceliece::mceliece_diagnostic(99) == "unknown mceliece error");
     print("E2E OK");
 }
