@@ -1,6 +1,6 @@
 # k-pqc-mceliece
 
-K2014 · 码基密钥封装 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K2014 · 码基密钥封装 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Classic McEliece 码基 KEM：GF(2^6) 有限域算术、Goppa/BCH 奇偶校验矩阵伴随式计算、精确汉明重量 t=2 纠错译码与隐式拒绝。
 
@@ -11,7 +11,7 @@ Classic McEliece 码基 KEM：GF(2^6) 有限域算术、Goppa/BCH 奇偶校验�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pqc_mceliece;`：
 
 ```sh
-k add kense-labs/k-pqc-mceliece --version "^0.1.0"
+k add kense-labs/k-pqc-mceliece --version "^0.1.1"
 k lock
 k audit
 ```
