@@ -1,7 +1,7 @@
 namespace pqc_mceliece;
 
 import std;
-import .internal.core;
+import .internal.pqc_mceliece_core;
 
 struct McElieceParams {
     param_id: i64  = 0,
@@ -42,20 +42,20 @@ fn decode_syndrome(param_id: i64, e_in: u64, tamper_syn: bool) -> McElieceResult
         return McElieceResult { ok: false, rc: 1, .. };
     }
     let e_vec = e_in & 0xFFFFFFFF;
-    let s1_orig = core::compute_s1(e_vec);
-    let s3_orig = core::compute_s3(e_vec);
-    let k_enc = core::derive_session_key(0x01, e_vec, s1_orig, s3_orig);
+    let s1_orig = pqc_mceliece_core::compute_s1(e_vec);
+    let s3_orig = pqc_mceliece_core::compute_s3(e_vec);
+    let k_enc = pqc_mceliece_core::derive_session_key(0x01, e_vec, s1_orig, s3_orig);
 
     let s1 = if tamper_syn { s1_orig ^ 1 } else { s1_orig };
     let s3 = s3_orig;
 
-    let rec = core::decode_t2(s1, s3);
-    let wt = core::popcount32(rec);
-    let syn_ok = core::compute_s1(rec) == s1 && core::compute_s3(rec) == s3 && rec == e_vec;
+    let rec = pqc_mceliece_core::decode_t2(s1, s3);
+    let wt = pqc_mceliece_core::popcount32(rec);
+    let syn_ok = pqc_mceliece_core::compute_s1(rec) == s1 && pqc_mceliece_core::compute_s3(rec) == s3 && rec == e_vec;
     let target_t: i64 = 2;
 
     if wt != target_t || !syn_ok {
-        let k_rej = core::derive_session_key(0x00, 0x52454a454354, s1, s3);
+        let k_rej = pqc_mceliece_core::derive_session_key(0x00, 0x52454a454354, s1, s3);
         return McElieceResult {
             ok:                false,
             rc:                2,
@@ -66,7 +66,7 @@ fn decode_syndrome(param_id: i64, e_in: u64, tamper_syn: bool) -> McElieceResult
             decap_key:         k_rej,
         };
     }
-    let k_dec = core::derive_session_key(0x01, rec, s1, s3);
+    let k_dec = pqc_mceliece_core::derive_session_key(0x01, rec, s1, s3);
     return McElieceResult {
         ok:                true,
         rc:                0,

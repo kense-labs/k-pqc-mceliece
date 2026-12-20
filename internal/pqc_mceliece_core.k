@@ -1,4 +1,4 @@
-namespace core;
+namespace pqc_mceliece_core;
 
 import std;
 
