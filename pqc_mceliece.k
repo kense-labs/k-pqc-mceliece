@@ -28,7 +28,7 @@ fn mceliece_diagnostic(rc: i64) -> const u8[:] {
     return "unknown mceliece error";
 }
 
-fn params_for(param_id: i64) -> McElieceParams {
+inline fn params_for(param_id: i64) -> McElieceParams {
     if param_id == 1 { return McElieceParams { param_id: 1, n_bits: 3488, t_errors: 64, ct_bytes: 96, valid: true }; }
     if param_id == 2 { return McElieceParams { param_id: 2, n_bits: 4608, t_errors: 96, ct_bytes: 156, valid: true }; }
     if param_id == 3 { return McElieceParams { param_id: 3, n_bits: 6688, t_errors: 128, ct_bytes: 208, valid: true }; }
@@ -36,7 +36,7 @@ fn params_for(param_id: i64) -> McElieceParams {
 }
 
 // Compute GF(2^6) syndrome for error vector e_in, optionally tamper, decode and verify exact weight t=2
-fn decode_syndrome(param_id: i64, e_in: u64, tamper_syn: bool) -> McElieceResult {
+inline fn decode_syndrome(param_id: i64, e_in: u64, tamper_syn: bool) -> McElieceResult {
     let prm = params_for(param_id);
     if !prm.valid {
         return McElieceResult { ok: false, rc: 1, .. };
